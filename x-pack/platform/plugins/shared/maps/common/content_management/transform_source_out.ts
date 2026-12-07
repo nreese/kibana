@@ -279,7 +279,7 @@ function transformESPewPewSourceOut(
 // ---------------------------------------------------------------- Elasticsearch join sources
 function transformBaseESJoinSourceOut(
   source: MaybeLegacyCamelCased<AbstractESJoinSourceDescriptor>
-) {
+): Omit<AbstractESJoinSourceDescriptor, 'type'> {
   // where_query contains Elasticsearch DSL. Contents must be returned as stored.
   const whereQuery = source.where_query ?? source.whereQuery;
   return {

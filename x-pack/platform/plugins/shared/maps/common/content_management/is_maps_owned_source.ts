@@ -50,6 +50,11 @@ const MAPS_OWNED_SOURCE_TYPES: Record<StoredMapsOwnedSource['type'], true> = {
 };
 
 export function isMapsOwnedSource(source: unknown): source is StoredMapsOwnedSource {
-  const type = (source as { type?: unknown } | null | undefined)?.type;
-  return typeof type === 'string' && Object.hasOwn(MAPS_OWNED_SOURCE_TYPES, type);
+  return (
+    typeof source === 'object' &&
+    source !== null &&
+    'type' in source &&
+    typeof source.type === 'string' &&
+    Object.hasOwn(MAPS_OWNED_SOURCE_TYPES, source.type)
+  );
 }
